@@ -6,9 +6,8 @@
 experimental = true
 system_deps = "prompt"     # pregunta antes de instalar deps del sistema que falten
 minimum_release_age = "1h" # se puedes poner "1s", "1h", "12h", etc.
-# Apunta a la raíz de tu repositorio de dotfiles
+# Apunta a la raíz de mi repositorio de dotfiles
 dotfiles.root = "~/.dotfiles-jj"
-# El modo por defecto será "symlink", que es el comportamiento similar a stow
 dotfiles.default_mode = "symlink"
 
 [env]
@@ -135,13 +134,20 @@ run = [
 ]
 
 [bootstrap.hooks.post-packages]
-# run = ["~/.config/mise/scripts/brew_cli_packages.sh"]
 # run = ["brew bundle --file=~/.config/mise/Brewfile"]
-run = ["brew bundle"]
+run = ["brew bundle --global"]
+
+[tasks.loginwindow]
+description = "Aplica configuraciones del loginwindow a nivel de sistema (/Library/Preferences)"
+run = """
+sudo defaults write /Library/Preferences/com.apple.loginwindow GuestEnabled -bool false
+sudo defaults write /Library/Preferences/com.apple.loginwindow SHOWFULLNAME -bool true
+sudo defaults write /Library/Preferences/com.apple.loginwindow LoginwindowText -string "Dios es mi mentor"
+"""
 
 [bootstrap.hooks.post-defaults]
 run = [
-  "~/.config/mise/tasks/loginwindow",
+  "mise run loginwindow",
   "killall Dock Finder SystemUIServer 2>/dev/null || true",
 ]
 
@@ -220,6 +226,7 @@ gh = "latest"
 opencode = "latest"
 herdr = "latest"
 pi = "latest"
+oh-my-pi = { version = "latest", rename_exe = "omp" }
 
 # # --- package managers alternos ---
 deno = "latest"
@@ -232,6 +239,8 @@ starship = "latest"
 zoxide = "latest"
 atuin = "latest"
 lazyssh = "latest"
+"gitlab:gitlab-org/gitlab-runner" = "latest"
 
 # Para nvim
 "github:TheZoraiz/ascii-image-converter" = "latest"
+"github:kovidgoyal/kitty" = "latest"

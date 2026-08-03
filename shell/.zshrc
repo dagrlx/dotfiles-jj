@@ -15,7 +15,7 @@ export PATH="$HOME/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
 #   . '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
 # fi
 
-eval "$(mise activate zsh)"
+eval "$(~/.local/bin/mise activate zsh)"
 eval "$(mise env)"
 
 # Bun
@@ -117,7 +117,7 @@ alias ...="cd ../.."
 # alias dlg="darwin-rebuild --list-generations"
 alias bcp0="brew cleanup --prune=0"
 alias bcpall="brew cleanup -s --prune=all"
-alias brewup='brew bundle --file=~/.config/mise/Brewfile --upgrade && brew cleanup -s'
+alias brewup='brew bundle Brewfile --upgrade && brew cleanup -s'
 alias miseup='mise bootstrap --yes && mise cache clear'
 alias brew-up="brew update && brew upgrade && brew upgrade --cask --greedy"
 alias n="nano -clS"
@@ -149,7 +149,6 @@ eval "$(starship init zsh)"
 
 eval "$(direnv hook zsh)"
 
-
 # >>> llmtrim >>>
 if command -v llmtrim >/dev/null 2>&1 && llmtrim _alive 2>/dev/null; then
     export HTTPS_PROXY="http://127.0.0.1:43117"
@@ -160,4 +159,4 @@ if command -v llmtrim >/dev/null 2>&1 && llmtrim _alive 2>/dev/null; then
     export SSL_CERT_FILE="/Users/dgarciar/.llmtrim/ca-bundle.pem"
     export CURL_CA_BUNDLE="/Users/dgarciar/.llmtrim/ca-bundle.pem"
 fi
-# <<< llmtrim <<<
+#zsh llmtrim <<<

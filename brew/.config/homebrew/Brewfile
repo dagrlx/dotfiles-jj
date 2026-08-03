@@ -79,16 +79,14 @@ brew "zsh-autosuggestions"
 brew "zsh-abbr"
 brew "zsh-autosuggestions-abbreviations-strategy"
 
-# --- dotfiles / vcs ---
-brew "stow"
-
 # --- macOS específicos ---
 brew "pam-reattach"
 
 # --- package managers alternos ---
 brew "pkgx"
 
-# Casks
+# Casks apps
+cask "mxcl/made/package-manager-manager"
 cask "deepl"
 cask "zed"
 cask "devpod"

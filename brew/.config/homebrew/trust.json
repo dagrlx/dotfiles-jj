@@ -20,6 +20,7 @@
     "olets/tap/zsh-abbr"
   ],
   "trustedcasks": [
+    "mxcl/made/package-manager-manager",
     "tabularisdb/tabularis/tabularis"
   ]
 }
