@@ -152,7 +152,7 @@ alias trivy = docker run --rm -v trivy-cache:/root/.cache/ -v /var/run/docker.so
 # Abrir tmux limpio
 alias tmux-nu = do { tmux kill-server | complete; tmux }
 # Alias para fzf + nvim
-alias fzn = do {fzf --preview '''bat --style=numbers --color=always {}''' | xargs -n1 nvim}
+# alias fzn = do {fzf --preview '''bat --style=numbers --color=always {}''' | xargs -n1 nvim}
 
 # ─── 🧩 ALIASES: RED/SSH ─────────────────────────────
 alias sshp = ssh -o ProxyJump=sabaext

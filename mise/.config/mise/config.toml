@@ -1,21 +1,50 @@
 # ~/.config/mise/config.toml
 #
+# Configuración unificada de Mise para dotfiles y gestión de sistema (macOS)
+# Estructura limpia y declarativa con aliases globales, tareas en shims y variables de entorno.
 # ⚠️ Corre siempre primero: mise bootstrap --yes --dry-run
 
 [settings]
 experimental = true
 system_deps = "prompt"     # pregunta antes de instalar deps del sistema que falten
 minimum_release_age = "1h" # se puedes poner "1s", "1h", "12h", etc.
-# Apunta a la raíz de mi repositorio de dotfiles
+activate_aggressive = true # Genera shims ejecutables automáticamente para las tasks en el PATH
+
+# Apunta a la raíz de tu repositorio de dotfiles
 dotfiles.root = "~/.dotfiles-jj"
 dotfiles.default_mode = "symlink"
 
+# ---------------------------------------------------------------------------
+# VARIABLES DE ENTORNO GLOBALES [env]
+# ---------------------------------------------------------------------------
 [env]
 EDITOR = "nvim"
 VISUAL = "nvim"
+XDG_CONFIG_HOME = "$HOME/.config"
+STARSHIP_CONFIG = "$HOME/.config/starship/starship.toml"
+GHOSTTY_CONFIG = "$HOME/.config/ghostty/config"
+CARAPACE_BRIDGES = "zsh,fish,bash"
+_ZO_ECHO = "1"
+_ZO_RESOLVE_SYMLINKS = "1"
 
+# Unificación y ordenamiento global de PATH para Zsh, Fish y Nushell
+_.path = [
+  "~/.local/share/mise/shims",
+  "$HOME/.local/bin",
+  "/opt/homebrew/bin",
+  "/opt/homebrew/sbin",
+  "$HOME/.lmstudio/bin",
+  "/Applications/Ghostty.app/Contents/MacOS",
+]
+
+[settings.github]
+credential_command = "gh auth token --hostname \"$MISE_CREDENTIAL_HOST\""
+
+# ---------------------------------------------------------------------------
+# ENLACES SIMBÓLICOS DE DOTFILES
+# ---------------------------------------------------------------------------
 [dotfiles]
-# --- Configuraciones de CLI (shells, terminales, etc.) ---
+# CLI & Shells
 "~/.config/fish" = "~/.dotfiles-jj/cli/.config/fish"
 "~/.config/nushell" = "~/.dotfiles-jj/cli/.config/nushell"
 "~/.config/starship" = "~/.dotfiles-jj/cli/.config/starship"
@@ -25,26 +54,82 @@ VISUAL = "nvim"
 "~/.zprofile" = "~/.dotfiles-jj/shell/.zprofile"
 "~/.zsh_func" = "~/.dotfiles-jj/shell/.zsh_func"
 
-# --- Configuraciones de Escritorio (macOS) ---
+# Escritorio & Window Managers (macOS)
 "~/.config/aerospace" = "~/.dotfiles-jj/desktop/.config/aerospace"
 "~/.config/borders" = "~/.dotfiles-jj/desktop/.config/borders"
 "~/.config/nehir" = "~/.dotfiles-jj/desktop/.config/nehir"
 "~/.config/rift" = "~/.dotfiles-jj/desktop/.config/rift"
 "~/.config/sketchybar" = "~/.dotfiles-jj/desktop/.config/sketchybar"
 
-# --- Editores ---
+# Editores
 "~/.config/nvim" = "~/.dotfiles-jj/nvim/.config/nvim"
 
-# --- Otras herramientas ---
+# Herramientas
 "~/.config/mise" = "~/.dotfiles-jj/mise/.config/mise"
 "~/.config/homebrew" = "~/.dotfiles-jj/brew/.config/homebrew"
 
-# --- terminals ---
+# Terminales
 "~/.config/ghostty" = "~/.dotfiles-jj/terminals/.config/ghostty"
 "~/.config/kitty" = "~/.dotfiles-jj/terminals/.config/kitty"
 
 # ---------------------------------------------------------------------------
-# macOS DEFAULTS — (dock/finder/trackpad)
+# ALIASES GLOBALES [shell_alias]
+# ---------------------------------------------------------------------------
+[shell_alias]
+# Navegación y listado con eza
+ls = "eza --group-directories-first --icons"
+ll = "eza -l --group-directories-first --icons"
+la = "eza -la --group-directories-first --icons"
+lt = "eza --tree --level=2 --icons"
+l = "eza -l --group-directories-first --icons"
+"..." = "cd ../.."
+c = "clear"
+
+# Herramientas CLI y reemplazos
+cat = "bat"
+v = "nvim"
+n = "nano -clS"
+rustscan = "docker run -it --rm --name rustscan --platform linux/amd64 rustscan/rustscan"
+mr = 'mise run'
+
+# Mantenimiento y tareas
+bcp0 = "brew cleanup --prune=0"
+bcpall = "brew cleanup -s --prune=all"
+bbgup = "brew bundle --global --upgrade && brew cleanup -s"
+miseup = "mise bootstrap --yes && mise cache clear"
+bup = "brew update && brew upgrade && brew cleanup"
+vn = "NVIM_APPNAME=nvim-dev bob run nightly"
+yu = "ya pkg upgrade"
+
+# SSH y Red
+sshp = "ssh -o ProxyJump=sabaext"
+sshtp = "TERM=xterm-256color ssh -o ProxyJump=sabaext"
+ssht = "TERM=xterm-256color ssh"
+
+# Utilidades
+urldecode = "python3 -c 'import sys, urllib.parse as ul; print(ul.unquote_plus(sys.stdin.read()))'"
+urlencode = "python3 -c 'import sys, urllib.parse as ul; print(ul.quote_plus(sys.stdin.read()))'"
+baofirma = "bao write -field=signed_key ssh/sign/admin-ssh public_key=@$HOME/.ssh/dagrlx_ed25519.pub > ~/.ssh/dagrlx_ed25519-cert.pub && echo '✅ Certificado renovado'"
+
+# Transición de Shells
+zs = "zsh -l -i"
+fs = "fish -l"
+ns = "nu -l"
+
+# ---------------------------------------------------------------------------
+# TAREAS [tasks] 
+# ---------------------------------------------------------------------------
+
+[tasks.loginwindow]
+description = "Aplica configuraciones del loginwindow a nivel de sistema (/Library/Preferences)"
+run = """
+sudo defaults write /Library/Preferences/com.apple.loginwindow GuestEnabled -bool false
+sudo defaults write /Library/Preferences/com.apple.loginwindow SHOWFULLNAME -bool true
+sudo defaults write /Library/Preferences/com.apple.loginwindow LoginwindowText -string "Dios es mi mentor"
+"""
+
+# ---------------------------------------------------------------------------
+# MACOS DEFAULTS
 # ---------------------------------------------------------------------------
 [bootstrap.macos.dock]
 autohide = true
@@ -123,27 +208,17 @@ disableHotPlug = true
 Show24Hour = true
 
 # ---------------------------------------------------------------------------
-# HOOKS — todo lo que nix-darwin hacía y que no tiene sección declarativa
-# en mise: TouchID para sudo, timezone, hostname.
+# HOOKS DE BOOTSTRAP
 # ---------------------------------------------------------------------------
 [bootstrap.hooks.pre-packages]
 run = [
   "echo '==> Iniciando bootstrap de dgarciar en' $(hostname)",
   # Si 'homebrew' no existe, lo instala de forma desatendida antes de que mise continúe
-  "command -v brew &>/dev/null || (/bin/bash -c '$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)' < /dev/null)",
+  "command -v brew &>/devnull || (/bin/bash -c '$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)' < /dev/null)",
 ]
 
 [bootstrap.hooks.post-packages]
-# run = ["brew bundle --file=~/.config/mise/Brewfile"]
 run = ["brew bundle --global"]
-
-[tasks.loginwindow]
-description = "Aplica configuraciones del loginwindow a nivel de sistema (/Library/Preferences)"
-run = """
-sudo defaults write /Library/Preferences/com.apple.loginwindow GuestEnabled -bool false
-sudo defaults write /Library/Preferences/com.apple.loginwindow SHOWFULLNAME -bool true
-sudo defaults write /Library/Preferences/com.apple.loginwindow LoginwindowText -string "Dios es mi mentor"
-"""
 
 [bootstrap.hooks.post-defaults]
 run = [
@@ -159,17 +234,9 @@ run = [
   "sudo systemsetup -settimezone America/Santiago",
 ]
 
-[tasks.update-brewfile]
-description = "Actualiza apps declaradas en Brewfile"
-run = "brew bundle --global --upgrade"
-
-[shell_alias]
-ls = "eza --group-directories-first --icons"
-ll = "eza -l --group-directories-first --icons"
-la = "eza -la --group-directories-first --icons"
-lt = "eza --tree --level=2 --icons"
-l = "eza -l --group-directories-first --icons"
-
+# ---------------------------------------------------------------------------
+# HERRAMIENTAS Y PAQUETES [tools]
+# ---------------------------------------------------------------------------
 [tools]
 node = "lts"
 pipx = "latest"
@@ -177,12 +244,12 @@ uv = "latest"
 rust = "latest"
 usage = "latest"
 
-# --- red / descargas ---
+# Red / descargas
 curlie = "latest"
-xh = "latest"     # Sustituto de httpie
+xh = "latest"
 rclone = "latest"
 
-# # --- coreutils / shell utils ---
+# Coreutils / shell utils
 coreutils = "latest"
 ripgrep = "latest"
 jq = "latest"
@@ -194,17 +261,17 @@ awscli = "latest"
 carapace = "latest"
 eza = "latest"
 
-# # --- sistema / monitoreo ---
+# Sistema / monitoreo
 fastfetch = "latest"
 direnv = "latest"
 ansible = "latest"
 talosctl = "latest"
 
-# # --- editores ---
+# Editores
 neovim = "latest"
 bob = "latest"
 
-# # --- file managers / preview ---
+# File managers / preview
 superfile = "latest"
 yazi = "latest"
 ffmpeg = "latest"
@@ -212,27 +279,27 @@ resvg = "latest"
 imagemagick = "latest"
 "github:ip7z/7zip" = "latest"
 
-# # --- neovim deps / lenguajes ---
+# Neovim deps / lenguajes
 tree-sitter = "latest"
 go = "latest"
+"github:TheZoraiz/ascii-image-converter" = "latest"
 
-# # --- dotfiles / vcs ---
+# Dotfiles / vcs
 jj = "latest"
 age = "latest"
-# git = "latest"
 gh = "latest"
 
-# # --- agentes / LLM CLI ---
+# Agentes / LLM CLI
 opencode = "latest"
 herdr = "latest"
 pi = "latest"
 oh-my-pi = { version = "latest", rename_exe = "omp" }
 
-# # --- package managers alternos ---
+# Package managers alternos
 deno = "latest"
 bun = "latest"
 
-# # --- cli utils ---
+# CLI utils
 bat = "latest"
 lazygit = "latest"
 starship = "latest"
@@ -241,6 +308,5 @@ atuin = "latest"
 lazyssh = "latest"
 "gitlab:gitlab-org/gitlab-runner" = "latest"
 
-# Para nvim
-"github:TheZoraiz/ascii-image-converter" = "latest"
+# Terminales
 "github:kovidgoyal/kitty" = "latest"
