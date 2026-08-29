@@ -30,7 +30,9 @@ _ZO_RESOLVE_SYMLINKS = "1"
 # Unificación y ordenamiento global de PATH para Zsh, Fish y Nushell
 _.path = [
   "~/.local/share/mise/shims",
+  "$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS",
   "$HOME/.local/bin",
+  "/opt/homebrew/opt/curl/bin",                                                                                      # curl de Homebrew (bundle CA al día); /usr/bin/curl aún confía en eMudhra
   "/opt/homebrew/bin",
   "/opt/homebrew/sbin",
   "$HOME/.lmstudio/bin",
@@ -39,6 +41,9 @@ _.path = [
 
 [settings.github]
 credential_command = "gh auth token --hostname \"$MISE_CREDENTIAL_HOST\""
+
+[settings.self_update]
+auto = true
 
 # ---------------------------------------------------------------------------
 # ENLACES SIMBÓLICOS DE DOTFILES
@@ -214,7 +219,7 @@ Show24Hour = true
 run = [
   "echo '==> Iniciando bootstrap de dgarciar en' $(hostname)",
   # Si 'homebrew' no existe, lo instala de forma desatendida antes de que mise continúe
-  "command -v brew &>/devnull || (/bin/bash -c '$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)' < /dev/null)",
+  "command -v brew &>/dev/null || (/bin/bash -c '$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)' < /dev/null)",
 ]
 
 [bootstrap.hooks.post-packages]
@@ -294,6 +299,7 @@ opencode = "latest"
 herdr = "latest"
 pi = "latest"
 oh-my-pi = { version = "latest", rename_exe = "omp" }
+claude = { version = "latest", auto_update = true }
 
 # Package managers alternos
 deno = "latest"
@@ -307,6 +313,10 @@ zoxide = "latest"
 atuin = "latest"
 lazyssh = "latest"
 "gitlab:gitlab-org/gitlab-runner" = "latest"
-
-# Terminales
-"github:kovidgoyal/kitty" = "latest"
+oxker = "latest"
+croc = "latest"
+television = "latest"
+llmfit = "latest"
+grex = "latest"
+"pipx:graphifyy" = { version = "latest", extras = ["sql"] }
+muse = { version = "latest", bin = "muse", checksum_expr = '"sha256:" + fromJSON(body).artifacts[(arch == "x64" ? "x86" : "aarch64") + "_" + os].checksum', checksum_url = "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version={{ version }}&file=manifest.json", platforms = { windows-arm64 = { bin = "muse.exe", url = "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version={{ version }}&file=muse-aarch64-windows.exe" }, windows-x64 = { bin = "muse.exe", url = "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version={{ version }}&file=muse-x86-windows.exe" } }, url = 'https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version={{ version }}&file=muse-{{ arch(x64="x86", arm64="aarch64") }}-{{ os() }}', version_json_path = ".version", version_list_url = "https://api.meta.ai/muse-code/channels/muse-stable" }

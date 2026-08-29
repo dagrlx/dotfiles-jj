@@ -16,8 +16,8 @@
     "tw93/tap"
   ],
   "trustedformulae": [
-    "jzelinskie/duckdns/duckdns",
-    "olets/tap/zsh-abbr"
+    "olets/tap/zsh-abbr",
+    "rjyo/moshi/moshi-hook"
   ],
   "trustedcasks": [
     "mxcl/made/package-manager-manager",

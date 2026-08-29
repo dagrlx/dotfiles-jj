@@ -10,12 +10,10 @@
 # brew cleanup -s --prune=all
 
 # Taps
-# tap "jzelinskie/duckdns"
 tap "olets/tap", trusted: true
 tap "mhaeuser/mhaeuser", trusted: true
 tap "tw93/tap", trusted: true
 tap "anomalyco/tap", trusted: true
-tap "barutsrb/tap", trusted: true
 tap "hewigovens/tap", trusted: true
 tap "guria/tap", trusted: true
 tap "augani/dory", trusted: true
@@ -24,10 +22,6 @@ tap "netbirdio/tap", trusted: true
 tap "TheZoraiz/ascii-image-converter"
 tap "pkgxdev/made", trusted: true
 tap "sinelaw/fresh", trusted: true
-
-
-# --- FÓRMULAS CLI --
-brew "jzelinskie/duckdns/duckdns", trusted: true
 
 # --- red / descargas ---
 brew "iproute2mac"
@@ -64,7 +58,7 @@ brew "fresh-editor"
 brew "poppler"
 
 # --- neovim deps / lenguajes ---
-brew "tree-sitter-cli"
+# brew "tree-sitter-cli"
 
 # --- shells ---
 brew "nushell"
@@ -94,7 +88,7 @@ cask "windows-app"
 cask "syncthing-app"
 cask "tailscale-app"
 cask "localsend"
-cask "landrop"
+# cask "landrop"
 cask "knockknock"
 cask "imageoptim"
 cask "uninstallpkg"
@@ -103,7 +97,7 @@ cask "rclone-ui"
 cask "anydesk"
 cask "appcleaner"
 cask "numi"
-cask "postman"
+# cask "postman"
 cask "bruno"
 cask "grandperspective"
 cask "keycastr"
