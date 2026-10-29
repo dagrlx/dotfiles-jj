@@ -3,7 +3,6 @@
     "abue-ammar/tinycast",
     "anomalyco/tap",
     "augani/dory",
-    "barutsrb/tap",
     "guria/tap",
     "https://github.com/hewigovens/tap.git",
     "iliyami/macsai",
@@ -11,16 +10,9 @@
     "netbirdio/tap",
     "olets/tap",
     "pkgxdev/made",
+    "rjyo/moshi",
     "sinelaw/fresh",
     "thezoraiz/ascii-image-converter",
     "tw93/tap"
-  ],
-  "trustedformulae": [
-    "olets/tap/zsh-abbr",
-    "rjyo/moshi/moshi-hook"
-  ],
-  "trustedcasks": [
-    "mxcl/made/package-manager-manager",
-    "tabularisdb/tabularis/tabularis"
   ]
 }

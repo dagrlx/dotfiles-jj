@@ -19,7 +19,7 @@ tap "guria/tap", trusted: true
 tap "augani/dory", trusted: true
 tap "iliyami/macsai", trusted: true
 tap "netbirdio/tap", trusted: true
-tap "TheZoraiz/ascii-image-converter"
+tap "TheZoraiz/ascii-image-converter", trusted: true
 tap "pkgxdev/made", trusted: true
 tap "sinelaw/fresh", trusted: true
 tap "abue-ammar/tinycast", trusted: true
