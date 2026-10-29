@@ -22,6 +22,8 @@ tap "netbirdio/tap", trusted: true
 tap "TheZoraiz/ascii-image-converter"
 tap "pkgxdev/made", trusted: true
 tap "sinelaw/fresh", trusted: true
+tap "abue-ammar/tinycast", trusted: true
+tap "rjyo/moshi", trusted: true
 
 # --- red / descargas ---
 brew "iproute2mac"
@@ -30,6 +32,9 @@ brew "sniffnet"
 brew "curl"
 brew "wget"
 brew "netbird"
+brew "mosh"
+brew "rjyo/moshi/moshi-hook"
+brew "dnsglobe"
 
 # --- coreutils / shell utils ---
 brew "fping"
@@ -44,6 +49,10 @@ brew "git"
 brew "btop"
 brew "htop"
 brew "mole"
+brew "dos2unix"
+brew "perl"
+brew "elio"
+brew "lux"
 
 # --- contenedores / VMs ---
 brew "container"
@@ -53,9 +62,12 @@ brew "container-compose"
 brew "nano"
 brew "nanorc"
 brew "fresh-editor"
+brew "lazyjj"
 
 # --- file managers / preview ---
 brew "poppler"
+brew "pandoc"
+brew "csvkit"
 
 # --- neovim deps / lenguajes ---
 # brew "tree-sitter-cli"
@@ -76,11 +88,20 @@ brew "zsh-autosuggestions-abbreviations-strategy"
 # --- macOS específicos ---
 brew "pam-reattach"
 
+# --- IA / agentes / terminal ---
+brew "apfel"
+brew "tuios"
+
 # --- package managers alternos ---
 brew "pkgx"
 
 # Casks apps
 cask "mxcl/made/package-manager-manager"
+cask "abue-ammar/tinycast/tinycast"
+cask "android-platform-tools"
+cask "db-browser-for-sqlite"
+cask "kitty"
+cask "vorssaint"
 cask "deepl"
 cask "zed"
 cask "devpod"
@@ -88,7 +109,7 @@ cask "windows-app"
 cask "syncthing-app"
 cask "tailscale-app"
 cask "localsend"
-# cask "landrop"
+cask "landrop"
 cask "knockknock"
 cask "imageoptim"
 cask "uninstallpkg"
