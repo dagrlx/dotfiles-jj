@@ -3,6 +3,11 @@
 # Configuración unificada de Mise para dotfiles y gestión de sistema (macOS)
 # Estructura limpia y declarativa con aliases globales, tareas en shims y variables de entorno.
 # ⚠️ Corre siempre primero: mise bootstrap --yes --dry-run
+#
+# Máquina nueva (enlaza ~/.config/mise a este repo y hace el bootstrap desde ahí):
+#   mise bootstrap --from <url-del-repo> --from-dir ~/.dotfiles-jj --config-dir mise/.config/mise
+# Después basta con actualizar el checkout y correr: mise bootstrap
+# Los archivos *.local.toml se quedan en cada máquina.
 
 [settings]
 experimental = true
