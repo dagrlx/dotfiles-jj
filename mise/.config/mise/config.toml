@@ -216,6 +216,7 @@ Show24Hour = true
 # HOOKS DE BOOTSTRAP
 # ---------------------------------------------------------------------------
 [bootstrap.hooks.pre-packages]
+description = "Instala Homebrew si falta"
 run = [
   "echo '==> Iniciando bootstrap de dgarciar en' $(hostname)",
   # Si 'homebrew' no existe, lo instala de forma desatendida antes de que mise continúe
@@ -223,15 +224,18 @@ run = [
 ]
 
 [bootstrap.hooks.post-packages]
+description = "Aplica el Brewfile global"
 run = ["brew bundle --global"]
 
 [bootstrap.hooks.post-defaults]
+description = "Aplica loginwindow y reinicia Dock/Finder/SystemUIServer"
 run = [
   "mise run loginwindow",
   "killall Dock Finder SystemUIServer 2>/dev/null || true",
 ]
 
 [bootstrap.hooks.final]
+description = "Fija nombre de equipo y zona horaria (sudo)"
 run = [
   "sudo scutil --set ComputerName 'enocm1'",
   "sudo scutil --set HostName 'enocm1'",
