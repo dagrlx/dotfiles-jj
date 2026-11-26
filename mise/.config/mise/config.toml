@@ -81,6 +81,9 @@ auto = true
 # Terminales
 "~/.config/ghostty" = "~/.dotfiles-jj/terminals/.config/ghostty"
 "~/.config/kitty" = "~/.dotfiles-jj/terminals/.config/kitty"
+"~/.config/rex/fleet.lua" = { source = "~/.dotfiles-jj/terminals/.config/rex/fleet.lua", mode = "symlink" }
+"~/.config/rex/init.lua" = { source = "~/.dotfiles-jj/terminals/.config/rex/init.lua", mode = "symlink" }
+"~/.config/rex/tuios.lua" = { source = "~/.dotfiles-jj/terminals/.config/rex/tuios.lua", mode = "symlink" }
 
 # ---------------------------------------------------------------------------
 # ALIASES GLOBALES [shell_alias]
@@ -309,6 +312,7 @@ herdr = "latest"
 pi = "latest"
 oh-my-pi = { version = "latest", rename_exe = "omp" }
 claude = { version = "latest", auto_update = true }
+codex = "latest"
 
 # Package managers alternos
 deno = "latest"
