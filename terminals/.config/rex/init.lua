@@ -37,5 +37,32 @@ rex.action({
   run = function(ctx) split(ctx, "local.fleet.panel") end,
 })
 
+rex.action({
+  name = "abrir_rexboard",
+  title = "Abrir rexboard",
+  run = function(ctx)
+    local reply, err = rex.call("session.new_window", {
+      session_id = ctx.session_id,
+      window_label = "rexboard",
+      layout = { block = { flavor = "com.superlogical.terminal.shell",
+        options = { command = { "/opt/homebrew/bin/rexboard", "board" } } } },
+    })
+    if not reply then error(err) end
+    -- La ventana nueva queda activa en el servidor, pero la app no cambia de
+    -- pestaña sola: hay que pedírselo a quien pulsó la tecla.
+    if ctx.client_id and reply.window_id then
+      local ok, fail = rex.call("client.perform", {
+        client_id = ctx.client_id,
+        action = "session.select",
+        args = { session_id = ctx.session_id, window_id = reply.window_id },
+        origin = "api",
+        timeout_ms = 3000,
+      })
+      if not ok then rex.log("abrir_rexboard: no pude cambiar de pestaña: " .. tostring(fail)) end
+    end
+  end,
+})
+
+rex.bind("ctrl+shift+b", "abrir_rexboard")
 rex.bind("ctrl+shift+f", "abrir_archivos")
 rex.bind("ctrl+shift+m", "abrir_equipos")
