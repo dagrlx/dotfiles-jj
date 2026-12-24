@@ -1,14 +1,13 @@
 # Dotfiles (macOS M1)
 
-Dotfiles gestionados con **jj** + **GNU Stow** + **mise** + **Homebrew (Brewfile)**.
+Dotfiles gestionados con **jj** + **mise** + **Homebrew (Brewfile)**.
 
-## Stow
+## Dotfiles con mise
 
-- Paquetes activos: `shell terminals cli editors mise brew`
-- Desde la raíz del repo:  
-  - `stow <package>` → crear/enlazar  
-  - `stow -D <package>` → remover  
-- Si modificas algo dentro de un paquete (ej. `shell/.zshrc`), **debes** re-stowearlo (`stow -R shell`) para que los cambios se reflejen en `$HOME`.
+- Se gestionan con `mise dot` (sección `[dotfiles]` de `mise/.config/mise/config.toml`). Ya NO se usa GNU Stow.
+- Editar un archivo ya enlazado no requiere nada más.  
+- Archivo nuevo: `mise dot add --source <ruta_en_el_repo> <destino>`.  
+- Aplicar o revisar: `mise dot apply` · `mise dot status`.
 
 ## jj (control de versiones)
 
@@ -23,7 +22,7 @@ Dotfiles gestionados con **jj** + **GNU Stow** + **mise** + **Homebrew (Brewfile
 
 - `mise/.config/mise/config.toml` define herramientas y tareas de bootstrap.  
 - Comandos útiles:  
-  - `mise install <tool>@latest` — instalar herramientas puntuales (ej. `jj`, `stow`).  
+  - `mise install <tool>@latest` — instalar herramientas puntuales (ej. `jj`).  
   - `mise bootstrap --yes` — aplicar todas las herramientas declaradas en `mise.toml`.  
   - `mise run brewfile` — aplicar el Brewfile (`brew/.config/homebrew/Brewfile`).  
   - `mise run macos` — ejecutar tareas de configuración del sistema (ej. defaults, loginwindow).
@@ -32,5 +31,5 @@ Dotfiles gestionados con **jj** + **GNU Stow** + **mise** + **Homebrew (Brewfile
 ## Comportamiento del agente
 
 - Pide confirmación antes de alterar archivos críticos del sistema.  
-- Si no estás seguro de un flag de `jj` o `stow`, corre `--help` primero.  
+- Si no estás seguro de un flag de `jj` o `mise`, corre `--help` primero.  
 - Sé conciso y responde corto.
