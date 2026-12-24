@@ -63,6 +63,85 @@ rex.action({
   end,
 })
 
+-- Saltar a un agente de cualquier equipo, también por SSH (rexboard solo salta
+-- a remotos con identidad Tailscale).
+local function call(api, method, args)
+  local reply, err = api(method, args)
+  if not reply then error(method .. ": " .. tostring(type(err) == "table" and err.message or err)) end
+  return reply
+end
+
+local function app_label(client_id)
+  for _, c in ipairs(call(rex.call, "client.list").clients) do
+    if c.client_id == client_id and c.info then return c.info.label end
+  end
+end
+
+local function jump(ctx, agent)
+  local api, apps = rex.call, { ctx.client_id }
+  if agent.host ~= "local" then
+    api = rex.server(agent.host).call
+    -- En el remoto la app es otro cliente: se reconoce por la etiqueta de la Mac.
+    local label, matches = app_label(ctx.client_id), {}
+    for _, c in ipairs(call(api, "client.list").clients) do
+      if c.info and c.info.kind == "app" and c.info.platform == "macos" and c.info.label == label then
+        matches[#matches + 1] = c.client_id
+      end
+    end
+    if #matches == 0 then error("tu app no está conectada a " .. agent.host) end
+    apps = matches
+    call(api, "session.attach", { session_id = agent.session_id })
+  end
+  call(api, "session.focus_block", { session_id = agent.session_id, block_id = agent.block_id })
+  -- La app de Mac puede figurar con varias conexiones y solo una tiene la
+  -- ventana: las demás responden not_supported.
+  local last
+  for _, app in ipairs(apps) do
+    local ok, err = api("client.perform", {
+      client_id = app,
+      action = "session.select",
+      args = { session_id = agent.session_id, window_id = agent.window_id },
+      origin = "api",
+      timeout_ms = 8000,
+    })
+    if ok then return end
+    last = tostring(type(err) == "table" and (err.message or err.code) or err)
+    if not (last:find("not_supported", 1, true) or (type(err) == "table" and err.code == "not_supported")) then break end
+  end
+  error("la app no cambió de sesión: " .. tostring(last))
+end
+
+local ORDER = { needs_you = 1, working = 2 }
+
+rex.action({
+  name = "saltar_agente",
+  title = "Saltar a un agente",
+  run = function(ctx)
+    local r, err = rex.exec({ "/opt/homebrew/bin/rexboard", "ls", "--json" },
+      { env = { PATH = rex.exec.login_path() }, timeout = 10 })
+    if not (r and r.ok) then error("rexboard ls falló: " .. tostring(err or r.stderr)) end
+    local agents = rex.json.decode(r.stdout)
+    table.sort(agents, function(a, b)
+      local x, y = ORDER[a.group] or 3, ORDER[b.group] or 3
+      if x ~= y then return x < y end
+      return a.key < b.key
+    end)
+    local items, by_key = {}, {}
+    for _, a in ipairs(agents) do
+      by_key[a.key] = a
+      items[#items + 1] = {
+        id = a.key,
+        title = a.title or a.pane or a.key,
+        subtitle = table.concat({ a.host, a.session, a.tab }, " · "),
+        detail = (a.group == "needs_you" and "te espera · " or "") .. a.state,
+      }
+    end
+    local key = rex.ui.pick({ title = "Saltar a un agente", items = items })
+    if key and by_key[key] then jump(ctx, by_key[key]) end
+  end,
+})
+
+rex.bind("ctrl+shift+j", "saltar_agente")
 rex.bind("ctrl+shift+b", "abrir_rexboard")
 rex.bind("ctrl+shift+f", "abrir_archivos")
 rex.bind("ctrl+shift+m", "abrir_equipos")
