@@ -69,19 +69,6 @@ source <(carapace _carapace)
 # --- Autocompletacion dinamica para jujutsu
 source <(COMPLETE=zsh jj)
 
-case "$TERM_PROGRAM" in
-    Ghostty)
-        if [ -n "${GHOSTTY_RESOURCES_DIR}" ]; then
-            source "${GHOSTTY_RESOURCES_DIR}/shell-integration/zsh/ghostty-integration"
-        fi
-        ;;
-    cmux)
-        if [ -n "${CMUX_SHELL_INTEGRATION_DIR}" ]; then
-            source "${CMUX_SHELL_INTEGRATION_DIR}/cmux-zsh-integration.zsh"
-        fi
-        ;;
-esac
-
 ## Variable para nh
 #export nh_darwin_flake=/Users/dgarciar/.config/nix-darwin
 # export NH_DARWIN_FLAKE="$HOME/.dotfiles-jj/nix-darwin/.config/nix-darwin"

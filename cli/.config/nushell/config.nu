@@ -81,7 +81,7 @@ $env.config.keybindings = []
 # Carga primero los módulos funcionales que definen comandos y hooks
 source ~/.config/nushell/integrations/zoxide.nu
 source ~/.config/nushell/integrations/direnv.nu
-source ~/.config/nushell/integrations/broot_shell.nu
+# source ~/.config/nushell/integrations/broot_shell.nu
 source ~/.config/nushell/integrations/aichat_shell.nu
 # Luego los que afectan el prompt o historial
 source ~/.config/nushell/integrations/starship.nu
