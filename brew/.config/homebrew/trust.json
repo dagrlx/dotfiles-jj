@@ -3,8 +3,8 @@
     "abue-ammar/tinycast",
     "anomalyco/tap",
     "augani/dory",
+    "docker/tap",
     "guria/tap",
-    "https://github.com/hewigovens/tap.git",
     "iliyami/macsai",
     "mhaeuser/mhaeuser",
     "netbirdio/tap",
@@ -14,5 +14,17 @@
     "sinelaw/fresh",
     "thezoraiz/ascii-image-converter",
     "tw93/tap"
+  ],
+  "trustedcasks": [
+    "anomalyco/tap/hex",
+    "docker/tap/sbx",
+    "gelenmedya/rustyfiles/rustyfiles",
+    "hewigovens/tap/app-detective",
+    "mxcl/made/package-manager-manager"
+  ],
+  "trustedformulae": [
+    "deepanshumishraa/tap/leaf",
+    "nchandar/tap/agent-status",
+    "vanducng/tap/rexboard"
   ]
 }
